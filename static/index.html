@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFIS — Multimodal Financial Intelligence Platform</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <!-- Chart.js for premium financial charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside>
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <h1>MFIS</h1>
+      </div>
+      
+      <ul class="nav-links">
+        <li>
+          <a class="nav-item active" onclick="switchView('dashboard')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('stock-analysis')">
+            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            Stock Analysis
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('copilot')">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            Financial Copilot
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('rag')">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            Financial RAG
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('multi-agent')">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            Multi-Agent
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('explainability')">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+            Explainability
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('knowledge-graph')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            Knowledge Graph
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('backtest')">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>
+            Backtester
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('portfolio')">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+            Portfolio Intel
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" onclick="switchView('analytics')">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            System Analytics
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <span><div class="pulse-dot"></div> Live WebSocket</span>
+        <span>Version 1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN WINDOW -->
+    <main>
+      
+      <!-- TOP STREAMING TICKERS HEADER -->
+      <div class="ticker-bar">
+        <div class="ticker-title">Live Spot Stream</div>
+        <div class="tickers-wrap" id="live-tickers-container">
+          <div class="ticker-item" id="ticker-AAPL">
+            <span class="ticker-name">AAPL</span>
+            <span class="ticker-price">$220.50</span>
+            <span class="ticker-change up">+0.00%</span>
+          </div>
+          <div class="ticker-item" id="ticker-TSLA">
+            <span class="ticker-name">TSLA</span>
+            <span class="ticker-price">$194.20</span>
+            <span class="ticker-change up">+0.00%</span>
+          </div>
+          <div class="ticker-item" id="ticker-MSFT">
+            <span class="ticker-name">MSFT</span>
+            <span class="ticker-price">$442.80</span>
+            <span class="ticker-change up">+0.00%</span>
+          </div>
+          <div class="ticker-item" id="ticker-NVDA">
+            <span class="ticker-name">NVDA</span>
+            <span class="ticker-price">$127.40</span>
+            <span class="ticker-change up">+0.00%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE VIEWS CONTAINER -->
+      <div class="views-container">
+        
+        <!-- 1. DASHBOARD HOME VIEW -->
+        <div class="view-panel active" id="view-dashboard">
+          <div class="dashboard-grid">
+            
+            <!-- Market Indicators -->
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>S&P 500</h3>
+                <span class="badge green">Live</span>
+              </div>
+              <div class="metric-value" id="market-spy">5,420.30</div>
+              <p style="color: var(--accent-green); font-size: 0.9rem;">+0.62% (+$33.40)</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>NASDAQ 100</h3>
+                <span class="badge green">Live</span>
+              </div>
+              <div class="metric-value" id="market-qqq">19,650.10</div>
+              <p style="color: var(--accent-green); font-size: 0.9rem;">+1.12% (+$217.80)</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Dow Jones</h3>
+                <span class="badge green">Live</span>
+              </div>
+              <div class="metric-value" id="market-dji">39,410.50</div>
+              <p style="color: var(--accent-red); font-size: 0.9rem;">-0.15% (-$59.10)</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>VIX Volatility</h3>
+                <span class="badge cyan">Baseline</span>
+              </div>
+              <div class="metric-value" id="market-vix">12.85</div>
+              <p style="color: var(--accent-red); font-size: 0.9rem;">-2.45% (-0.32)</p>
+            </div>
+            
+            <!-- Trending Stocks Table -->
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Active Coverage Tickers</h3>
+              </div>
+              <div class="table-container">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th>Ticker</th>
+                      <th>Company Name</th>
+                      <th>Market Cap</th>
+                      <th>Sector</th>
+                      <th>Risk Level</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trending-stocks-body">
+                    <tr>
+                      <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                        No assets analyzed yet. Enter a ticker symbol in the "Stock Analysis" tab to dynamically cache data.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <!-- Risk Alerts Box -->
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Active Intelligence Risk Alerts</h3>
+              </div>
+              <div class="table-container" style="display:flex; flex-direction:column; gap:12px;" id="dashboard-risk-alerts">
+                <div style="border-left: 3px solid var(--accent-red); padding-left:12px; background:rgba(255, 59, 48, 0.05); padding:8px 12px; border-radius:4px;">
+                  <span class="badge red" style="margin-bottom:4px;">High Volatility</span>
+                  <p style="font-weight: 500; font-size:0.9rem;">TSLA realized standard deviation spikes above 42% threshold.</p>
+                  <small style="color:var(--text-muted);">Source: Realized Volatility Engine</small>
+                </div>
+                <div style="border-left: 3px solid var(--accent-amber); padding-left:12px; background:rgba(255, 170, 0, 0.05); padding:8px 12px; border-radius:4px;">
+                  <span class="badge amber" style="margin-bottom:4px;">Litigation Watch</span>
+                  <p style="font-weight: 500; font-size:0.9rem;">Regulatory watchdogs initiate antitrust probes regarding chip supply contracts.</p>
+                  <small style="color:var(--text-muted); font-family: var(--font-mono)">Event Detector • NVDA</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- News Feed Dashboard -->
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Latest Financial Wire Ingestions</h3>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;" id="dashboard-news-feed">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- 2. STOCK ANALYSIS VIEW -->
+        <div class="view-panel" id="view-stock-analysis">
+          <div class="input-group">
+            <input type="text" class="input-box" id="analysis-ticker-input" placeholder="Enter stock ticker symbol (e.g. AAPL, RELIANCE.NS, BTC-USD, ^NSEI)..." value="AAPL">
+            <button class="btn-primary" onclick="triggerStockAnalysis()">Analyze Ticker</button>
+          </div>
+          
+          <div class="chat-suggested" style="margin-top: -8px; margin-bottom: 8px;">
+            <button class="suggested-btn" onclick="quickStockSearch('AAPL')">AAPL</button>
+            <button class="suggested-btn" onclick="quickStockSearch('TSLA')">TSLA</button>
+            <button class="suggested-btn" onclick="quickStockSearch('MSFT')">MSFT</button>
+            <button class="suggested-btn" onclick="quickStockSearch('NVDA')">NVDA</button>
+            <button class="suggested-btn" onclick="quickStockSearch('RELIANCE.NS')">RELIANCE.NS</button>
+            <button class="suggested-btn" onclick="quickStockSearch('BTC-USD')">BTC-USD</button>
+          </div>
+          
+          <div class="dashboard-grid">
+            <!-- Left Panel: Core summary -->
+            <div class="glass-card" style="grid-column: span 5; display:flex; flex-direction:column; gap:20px;">
+              <div>
+                <h2 id="analysis-company-name" style="color:#fff;">Apple Inc. (AAPL)</h2>
+                <p id="analysis-company-sector" style="color:var(--accent-cyan); font-size:0.9rem; margin-top:2px;">Technology | Consumer Electronics</p>
+                <p id="analysis-company-desc" style="font-size:0.88rem; color:var(--text-muted); margin-top:10px; line-height:1.4;">
+                  Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories, and sells various related services worldwide.
+                </p>
+              </div>
+              
+              <!-- Sentiment Summary -->
+              <div style="border-top:1px solid var(--border-color); padding-top:16px;">
+                <h4 style="color:#fff; margin-bottom:8px;">FinBERT Sentiment Engine</h4>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:1.5rem; font-weight:600; color:var(--accent-green);" id="analysis-sentiment-label">Bullish</div>
+                    <small style="color:var(--text-muted);">Aggregate Score: <span id="analysis-sentiment-score">0.78</span></small>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:1.1rem; font-weight:500; color:#fff;" id="analysis-sentiment-conf">85%</div>
+                    <small style="color:var(--text-muted);">Confidence Score</small>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Volatility & Risk -->
+              <div style="border-top:1px solid var(--border-color); padding-top:16px;">
+                <h4 style="color:#fff; margin-bottom:12px;">Composite Risk Gauges</h4>
+                <div style="display:flex; flex-direction:column; gap:10px;" id="analysis-risk-list">
+                  <!-- Risk items dynamically loaded -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Panel: LSTM price forecasts & News summaries -->
+            <div class="glass-card" style="grid-column: span 7;">
+              <div class="glass-card-header">
+                <h3>LSTM Price Forecast (30-Day Outlook)</h3>
+              </div>
+              <div style="position:relative; height:320px; width:100%;">
+                <canvas id="analysis-forecast-chart"></canvas>
+              </div>
+            </div>
+            
+            <!-- News summary -->
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Ingested News Summaries</h3>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:14px;" id="analysis-news-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. FINANCIAL COPILOT VIEW -->
+        <div class="view-panel" id="view-copilot">
+          <div class="glass-card chat-window">
+            <div class="glass-card-header">
+              <h3>Qwen3 Intelligent Copilot</h3>
+              <span class="badge cyan">Active</span>
+            </div>
+            
+            <div class="chat-history" id="copilot-chat-history">
+              <div class="chat-bubble assistant">
+                Hello! I am your Qwen3 Financial Copilot. I analyze real-time market data, filings, and sentiment to answer complicated questions. Try clicking one of the suggested prompts below to start:
+              </div>
+            </div>
+            
+            <div class="chat-suggested">
+              <button class="suggested-btn" onclick="submitCopilotQuery('Summarize Tesla earnings.')">Summarize Tesla earnings.</button>
+              <button class="suggested-btn" onclick="submitCopilotQuery('Compare Apple vs Microsoft.')">Compare Apple vs Microsoft.</button>
+              <button class="suggested-btn" onclick="submitCopilotQuery('Explain Nvidia risks.')">Explain Nvidia risks.</button>
+            </div>
+            
+            <div class="input-group">
+              <input type="text" class="input-box" id="copilot-chat-input" placeholder="Ask a financial question (e.g. What is Apple's forward P/E ratio?)..." onkeydown="if(event.key==='Enter') sendCopilotChat()">
+              <button class="btn-primary" onclick="sendCopilotChat()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. RAG INTERFACE VIEW -->
+        <div class="view-panel" id="view-rag">
+          <div class="glass-card" style="margin-bottom: 24px;">
+            <div class="glass-card-header">
+              <h3>Hybrid Retrieval-Augmented Generation Search</h3>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+              Query company SEC filings and financial news directly. Matches Dense FAISS embeddings and Sparse BM25 indices to retrieve precise source materials.
+            </p>
+            <div class="input-group">
+              <input type="text" class="input-box" id="rag-query-input" placeholder="Search SEC reports / News corpus (e.g., Apple revenue margins, Tesla autonomous strategy)...">
+              <button class="btn-primary" onclick="triggerRAGQuery()">Search Corpus</button>
+            </div>
+          </div>
+          
+          <div class="dashboard-grid">
+            <div class="glass-card" style="grid-column: span 7;">
+              <div class="glass-card-header">
+                <h3>Synthesized RAG Answer</h3>
+              </div>
+              <div id="rag-answer-container" style="line-height:1.6; font-size:0.95rem; min-height:150px; background:rgba(0,0,0,0.2); padding:16px; border-radius:8px; border:1px solid var(--border-color);">
+                Submit a query above to synthesize answers from indexed corporate disclosures.
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 5; display:flex; flex-direction:column; gap:16px;">
+              <div class="glass-card-header">
+                <h3>Indexed Document Citations</h3>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px; max-height:400px; overflow-y:auto;" id="rag-citations-container">
+                <!-- Dynamic Citations -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. MULTI-AGENT ARENA VIEW -->
+        <div class="view-panel" id="view-multi-agent">
+          <div class="input-group">
+            <input type="text" class="input-box" id="agent-ticker-input" placeholder="Target ticker (e.g. AAPL, TSLA, MSFT, NVDA)..." value="AAPL">
+            <button class="btn-primary" onclick="triggerMultiAgentAnalysis()">Trigger Multi-Agent Analysis</button>
+          </div>
+          
+          <div class="dashboard-grid">
+            
+            <!-- Terminal Reasoning Chain Log -->
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Multi-Agent Reasoning Chain</h3>
+                <span class="badge cyan">Trace Log</span>
+              </div>
+              <div class="terminal-screen" id="agent-terminal">
+                Orchestrator ready. Enter a ticker above and click "Trigger Multi-Agent Analysis" to initiate specialist sequence.
+              </div>
+            </div>
+            
+            <!-- Specialist outputs -->
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Sentiment Analyst Agent</h3>
+              </div>
+              <div style="font-family: var(--font-mono); font-size:0.85rem; padding:12px; background:rgba(0,0,0,0.2); border-radius:6px;" id="agent-report-sentiment">
+                Awaiting orchestrator trigger...
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Forecast Analyst Agent</h3>
+              </div>
+              <div style="font-family: var(--font-mono); font-size:0.85rem; padding:12px; background:rgba(0,0,0,0.2); border-radius:6px;" id="agent-report-forecast">
+                Awaiting orchestrator trigger...
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Risk Analyst Agent</h3>
+              </div>
+              <div style="font-family: var(--font-mono); font-size:0.85rem; padding:12px; background:rgba(0,0,0,0.2); border-radius:6px;" id="agent-report-risk">
+                Awaiting orchestrator trigger...
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Fundamental Analyst Agent</h3>
+              </div>
+              <div style="font-family: var(--font-mono); font-size:0.85rem; padding:12px; background:rgba(0,0,0,0.2); border-radius:6px;" id="agent-report-fundamental">
+                Awaiting orchestrator trigger...
+              </div>
+            </div>
+
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Orchestrator Synthesized Thesis</h3>
+              </div>
+              <div style="line-height: 1.6; font-size:0.98rem; padding:16px; background:hsla(187, 100%, 50%, 0.03); border:1px solid rgba(0, 229, 255, 0.2); border-radius:8px;" id="agent-aggregated-thesis">
+                Aggregated core thesis will be generated here.
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- 6. EXPLAINABILITY DASHBOARD -->
+        <div class="view-panel" id="view-explainability">
+          <div class="input-group">
+            <input type="text" class="input-box" id="explainability-ticker-input" placeholder="Enter ticker symbol (e.g. AAPL, RELIANCE.NS, BTC-USD)..." value="AAPL">
+            <button class="btn-primary" onclick="triggerExplainability()">Update SHAP Analysis</button>
+          </div>
+          
+          <div class="dashboard-grid">
+            <div class="glass-card" style="grid-column: span 7;">
+              <div class="glass-card-header">
+                <h3>SHAP Feature Importance (Volatility Risk Model)</h3>
+              </div>
+              <div style="position:relative; height:320px; width:100%;">
+                <canvas id="shap-volatility-chart"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 5; display:flex; flex-direction:column; gap:16px;">
+              <div class="glass-card-header">
+                <h3>Prediction Drivers (Volatility Risk)</h3>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px;" id="explainability-vol-drivers">
+                <!-- Loaded Dynamically -->
+              </div>
+            </div>
+
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>SHAP Values: Financial Risk Model</h3>
+              </div>
+              <div style="position:relative; height:240px; width:100%;">
+                <canvas id="shap-financial-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>SHAP Values: Market Risk Model</h3>
+              </div>
+              <div style="position:relative; height:240px; width:100%;">
+                <canvas id="shap-market-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. KNOWLEDGE GRAPH VIEW -->
+        <div class="view-panel" id="view-knowledge-graph">
+          <div class="input-group">
+            <input type="text" class="input-box" id="kg-focus-input" placeholder="Focus ticker symbol (leave empty for full graph)..." value="">
+            <button class="btn-primary" onclick="triggerKnowledgeGraph()">Update Graph View</button>
+          </div>
+          
+          <div class="dashboard-grid">
+            <div class="glass-card" style="grid-column: span 8;">
+              <div class="glass-card-header">
+                <h3>Interactive Network Linkage Map</h3>
+              </div>
+              <div class="graph-container">
+                <div class="graph-legend">
+                  <div class="legend-item"><div class="legend-dot dot-company"></div><span>Company</span></div>
+                  <div class="legend-item"><div class="legend-dot dot-executive"></div><span>Executive</span></div>
+                  <div class="legend-item"><div class="legend-dot dot-competitor"></div><span>Competitor</span></div>
+                  <div class="legend-item"><div class="legend-dot dot-product"></div><span>Product</span></div>
+                  <div class="legend-item"><div class="legend-dot dot-event"></div><span>Event</span></div>
+                </div>
+                <canvas id="kg-canvas" style="width:100%; height:100%; display:block;"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 4; display:flex; flex-direction:column; gap:16px;">
+              <div class="glass-card-header">
+                <h3>Selected Entity Summary</h3>
+              </div>
+              <div id="kg-node-details" style="font-size:0.9rem; line-height:1.4; padding:16px; background:rgba(0,0,0,0.2); border-radius:8px; border:1px solid var(--border-color); flex:1;">
+                Click any node in the map to display corporate properties, competitor summaries, or event descriptions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. BACKTESTING SIMULATOR -->
+        <div class="view-panel" id="view-backtest">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>Backtesting Strategy Simulator</h3>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom: 16px;">
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:6px;">Ticker Symbol</label>
+                <input type="text" class="input-box" id="backtest-ticker" style="width:100%" value="AAPL">
+              </div>
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:6px;">Trading Strategy</label>
+                <select class="input-box" id="backtest-strategy" style="width:100%">
+                  <option value="sentiment">Sentiment-based</option>
+                  <option value="momentum">Momentum-based</option>
+                  <option value="hybrid">Hybrid Engine</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:6px;">Starting Capital</label>
+                <input type="number" class="input-box" id="backtest-capital" style="width:100%" value="10000" min="100">
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button class="btn-primary" style="width:100%" onclick="runBacktestSimulation()">Execute Simulation</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-grid">
+            <!-- Metrics -->
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Total Return</h3>
+              </div>
+              <div class="metric-value" id="backtest-metric-return">0.00%</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;" id="backtest-val-capital">Starting: $10,000.00</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Sharpe Ratio</h3>
+              </div>
+              <div class="metric-value" id="backtest-metric-sharpe">0.00</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Risk Adjusted Return</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Max Drawdown</h3>
+              </div>
+              <div class="metric-value" id="backtest-metric-drawdown">0.00%</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Peak to Trough Peak</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Win Rate</h3>
+              </div>
+              <div class="metric-value" id="backtest-metric-winrate">0.00%</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;" id="backtest-val-trades">Trades: 0</p>
+            </div>
+
+            <!-- Equity Curve Chart -->
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Equity Curve Chart</h3>
+              </div>
+              <div style="position:relative; height:320px; width:100%;">
+                <canvas id="backtest-equity-chart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Trade Log -->
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>Strategy Trade Execution Log</h3>
+              </div>
+              <div class="table-container" style="max-height: 250px;">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Type</th>
+                      <th>Price</th>
+                      <th>Shares</th>
+                      <th>Total Value</th>
+                      <th>Trade PnL</th>
+                    </tr>
+                  </thead>
+                  <tbody id="backtest-log-body">
+                    <tr>
+                      <td colspan="6" style="text-align:center; color:var(--text-muted)">Run simulation to inspect trade execution trace.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. SYSTEM ANALYTICS VIEW -->
+        <div class="view-panel" id="view-analytics">
+          <div class="dashboard-grid">
+            
+            <div class="glass-card" style="grid-column: span 4;">
+              <div class="glass-card-header">
+                <h3>Cache Hit Rate</h3>
+              </div>
+              <div class="metric-value" id="analytics-cache-rate">94.2%</div>
+              <p style="color:var(--accent-green); font-size:0.9rem;">Hits: <span id="analytics-cache-hits">2,410</span> | Misses: <span id="analytics-cache-misses">150</span></p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 4;">
+              <div class="glass-card-header">
+                <h3>Avg Request Latency</h3>
+              </div>
+              <div class="metric-value" id="analytics-latency">18.4ms</div>
+              <p style="color:var(--accent-green); font-size:0.9rem;">Cached Targets: sub-10ms</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 4;">
+              <div class="glass-card-header">
+                <h3>Total Query Volume</h3>
+              </div>
+              <div class="metric-value" id="analytics-queries">2,560</div>
+              <p style="color:var(--text-muted); font-size:0.9rem;">Tracking API requests total</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Model Execution Latencies</h3>
+              </div>
+              <div style="position:relative; height:260px; width:100%;">
+                <canvas id="analytics-latency-chart"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 6;">
+              <div class="glass-card-header">
+                <h3>Cache Hits vs Misses Volume</h3>
+              </div>
+              <div style="position:relative; height:260px; width:100%;">
+                <canvas id="analytics-cache-chart"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 12;">
+              <div class="glass-card-header">
+                <h3>ETL Pipeline Job Scheduler Status</h3>
+              </div>
+              <div class="table-container">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th>Pipeline Name</th>
+                      <th>Status</th>
+                      <th>Last Successful Run</th>
+                      <th>Records Loaded</th>
+                      <th>Failure Counter</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-etl-body">
+                    <!-- ETL statuses inserted dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- 9. PORTFOLIO INTELLIGENCE VIEW -->
+        <div class="view-panel" id="view-portfolio">
+          <div class="glass-card" style="margin-bottom: 24px;">
+            <div class="glass-card-header">
+              <h3>Portfolio Intelligence Engine</h3>
+              <span class="badge cyan">Analytics</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+              Build a custom target portfolio and evaluate annualized target returns, volatility risk deviation, Sharpe ratios, and asset diversification metrics across global indices and cryptos.
+            </p>
+            
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;" id="portfolio-assets-list">
+              <div class="portfolio-asset-row" style="display:flex; gap:12px; align-items:center;">
+                <input type="text" class="input-box asset-ticker" placeholder="Asset Ticker (e.g. AAPL, RELIANCE.NS, BTC-USD)" style="flex:2;" value="AAPL">
+                <input type="number" class="input-box asset-weight" placeholder="Weight (%)" style="flex:1;" value="40" min="0" max="100">
+                <span style="color:var(--text-muted);">%</span>
+                <button class="suggested-btn" onclick="removePortfolioRow(this)" style="background:rgba(255,59,48,0.15); color:var(--accent-red); margin:0;">×</button>
+              </div>
+              <div class="portfolio-asset-row" style="display:flex; gap:12px; align-items:center;">
+                <input type="text" class="input-box asset-ticker" placeholder="Asset Ticker (e.g. AAPL, RELIANCE.NS, BTC-USD)" style="flex:2;" value="MSFT">
+                <input type="number" class="input-box asset-weight" placeholder="Weight (%)" style="flex:1;" value="30" min="0" max="100">
+                <span style="color:var(--text-muted);">%</span>
+                <button class="suggested-btn" onclick="removePortfolioRow(this)" style="background:rgba(255,59,48,0.15); color:var(--accent-red); margin:0;">×</button>
+              </div>
+              <div class="portfolio-asset-row" style="display:flex; gap:12px; align-items:center;">
+                <input type="text" class="input-box asset-ticker" placeholder="Asset Ticker (e.g. AAPL, RELIANCE.NS, BTC-USD)" style="flex:2;" value="BTC-USD">
+                <input type="number" class="input-box asset-weight" placeholder="Weight (%)" style="flex:1;" value="30" min="0" max="100">
+                <span style="color:var(--text-muted);">%</span>
+                <button class="suggested-btn" onclick="removePortfolioRow(this)" style="background:rgba(255,59,48,0.15); color:var(--accent-red); margin:0;">×</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px;">
+              <button class="suggested-btn" onclick="addPortfolioRow()" style="margin:0;">+ Add Asset</button>
+              <button class="btn-primary" onclick="runPortfolioAnalysis()">Compute Portfolio Intel</button>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Expected Return</h3>
+              </div>
+              <div class="metric-value" id="portfolio-metric-return">0.00%</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Annualized Target Return</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Annualized Volatility</h3>
+              </div>
+              <div class="metric-value" id="portfolio-metric-vol">0.00%</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Portfolio Risk Deviation</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Sharpe Ratio</h3>
+              </div>
+              <div class="metric-value" id="portfolio-metric-sharpe">0.00</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Risk Adjusted (Rf = 4.0%)</p>
+            </div>
+            
+            <div class="glass-card" style="grid-column: span 3;">
+              <div class="glass-card-header">
+                <h3>Diversification Score</h3>
+              </div>
+              <div class="metric-value" id="portfolio-metric-diversification">0</div>
+              <p style="color:var(--text-muted); font-size:0.85rem;">Cross Asset Correlation</p>
+            </div>
+
+            <div class="glass-card" style="grid-column: span 7;">
+              <div class="glass-card-header">
+                <h3>Target Allocation Weightings</h3>
+              </div>
+              <div style="position:relative; height:280px; width:100%; display:flex; justify-content:center;">
+                <canvas id="portfolio-allocation-chart" style="max-height:280px; max-width:280px;"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card" style="grid-column: span 5;">
+              <div class="glass-card-header">
+                <h3>Allocations Breakdown List</h3>
+              </div>
+              <div class="table-container">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th>Ticker</th>
+                      <th>Target Weight</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portfolio-breakdown-body">
+                    <tr>
+                      <td colspan="2" style="text-align:center; color:var(--text-muted)">Compute metrics to generate breakdown.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+    
+  </div>
+
+  <!-- LOAD SCRIPTS -->
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/graph.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
